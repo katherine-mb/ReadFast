@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+        <section class="py-5 text-center" aria-labelledby="about-title">
+        <div class="container">
+            <h1 id="about-title" class="fw-bolder mb-4">About Us:</h1>
+
+            <p class="lead fw-medium">Buy it, track it, finish it. Your next favourite book and your reading progress, all in one place.</p>
+            <p class="lead"><a href="{% url 'catalogue:index' %}" class="text-link"><b>Read<span class="fst-italic text-color-accent fw-bold">Fast</span></b></a> is an online bookshop for readers who actually want to finish their <b>TBR</b>. Browse fiction, non-fiction and reading accessories, filter by format, genre and price, and find exactly what you're in the mood for.</p>
+            <p class="lead">Every book you buy goes straight into <b>My Library</b>, where you log the pages you've read, set your pages per day, and see the date you'll finish.</p>
+            <p class="lead fw-medium">Rate the books you read, and ReadFast recommends what to pick up next based on the genres and authors you love.</p>
+            <a href="{% url 'catalogue:index' %}" class="btn btn-lg fw-bold theme-accent">Start Browsing</a>
+        </div>
+    </section>
+
+    <section class="py-5 text-center" aria-labelledby="offer-title">
+        <div class="container">
+            <h2 id="offer-title" class="fw-bold mb-4">What We Offer:</h2>
+            <ul class="ul-offer list-unstyled fs-5">
+                <li><i class="bi bi-check-lg"></i>Books in paperback, hardcover, e-book and audiobook, plus reading accessories and gifts!</li>
+                <li><i class="bi bi-check-lg"></i>My Library: track your progress and get an estimated finish date for every book you buy!</li>
+                <li><i class="bi bi-check-lg"></i>Personal recommendations based on what you read and rate!</li>
+                <li><i class="bi bi-check-lg"></i>ReadFast Plus: 10% off every order and early access to new releases!</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="py-5" aria-labelledby="team-title">
+        <div class="container">
+            <h2 id="team-title" class="text-center fw-bold mb-5">Meet the Team</h2>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-accent text-center">
+                        <div class="card-body">
+                            <img src="{% static 'catalogue/images/stephanie_garber.jpg' %}" width="100" height="100" class="me-2 rounded-circle" alt="Stephanie Garber">
+                            <h3 class="card-title h5 fw-bold mt-3">Stephanie Garber</h3>
+                            <p class="text-body-secondary mb-2">Front-End Developer</p>
+                            <p class="card-text">Builds the pages and the JavaScript behind every page.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-accent text-center">
+                        <div class="card-body">
+                            <img src="{% static 'catalogue/images/victoria_aveyard.jpg' %}" width="100" height="100" class="me-2 rounded-circle" alt="Victoria Aveyard">
+                            <h3 class="card-title h5 fw-bold mt-3">Victoria Aveyard</h3>
+                            <p class="text-body-secondary mb-2">UI/UX Designer</p>
+                            <p class="card-text">Designs the layout, colors and how each screen feels to use.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-accent text-center">
+                        <div class="card-body">
+                            <img src="{% static 'catalogue/images/jennifer_barnes.jpg' %}" width="100" height="100" class="me-2 rounded-circle" alt="Jennifer Lynn Barnes">
+                            <h3 class="card-title h5 fw-bold mt-3">Jennifer Lynn Barnes</h3>
+                            <p class="text-body-secondary mb-2">Tester</p>
+                            <p class="card-text">Tests every feature and writes bug reports.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" aria-labelledby="testimonials-title">
+        <div class="container">
+            <h2 id="testimonials-title" class="text-center fw-bold mb-5">What Our Users Say</h2>
+            <div id="testimonialCarousel" class="carousel slide carousel-dark bg-body-accent rounded-4" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testimonial 1"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Testimonial 2"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Testimonial 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <figure class="text-center px-5 pt-5 pb-5 mb-4 mx-lg-5">
+                            <blockquote class="blockquote">
+                                <i class="bi bi-person-circle display-1 text-color-accent"></i>
+                                <p>"The chart of read and currently reading books keeps me motivated every week."</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer mb-0">New York Times</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="carousel-item">
+                        <figure class="text-center px-5 pt-5 pb-5 mb-4 mx-lg-5">
+                            <blockquote class="blockquote">
+                                <i class="bi bi-person-circle display-1 text-color-accent"></i>
+                                <p>“I finally have my whole TBR in one place.”</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer mb-0">Haley Pham, YouTuber &amp; Author</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="carousel-item">
+                        <figure class="text-center px-5 pt-5 pb-5 mb-4 mx-lg-5">
+                            <blockquote class="blockquote">
+                                <i class="bi bi-person-circle display-1 text-color-accent"></i>
+                                <p>“The reading speed test was surprisingly accurate.”</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer mb-0">Anonymous</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+{% endblock %}

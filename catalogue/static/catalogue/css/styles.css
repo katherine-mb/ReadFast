@@ -1,0 +1,130 @@
+.shadow-accent {
+  box-shadow: 0 20px 70px rgba(188, 124, 231, 0.685);
+}
+.shadow-accent-2 {
+  box-shadow: 0 5px 10px rgba(218, 170, 250, 0.541);
+}
+
+h1,h2{
+    color: #4b3f7a;
+}
+
+:root {
+  --bs-body-font-family: Verdana, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: Garamond, Georgia, serif;
+}
+
+/*Started with bootstrap 6.0 by accident and wanted to recreate one of their button designs after I switched back to 5.3.3 */
+.theme-accent {
+  --bs-btn-border-width: 0;       
+  --bs-btn-color: #4b3f7a;        
+  --bs-btn-bg: #dfddff;           
+  --bs-btn-hover-color: #4b3f7a;
+  --bs-btn-hover-bg: #b29eea;    
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #8e7ebb;
+  --bs-btn-border-radius: 2rem;    
+}
+.text-color-accent{
+    color: #4b3f7a;
+}
+
+.bg-accent{
+  background-color: #dfddff48;
+}
+.bg-accent-2{
+  background-color: #9997b448;
+}
+
+.table > tbody > tr.row-completed > * {
+  --bs-table-bg: #e6d9f59c;   
+}
+
+.kanban-column {
+  min-height: 250px;
+  box-shadow: 0 5px 10px rgba(218, 170, 250, 0.541);
+}
+.kanban-card.done {
+  background-color: #e6d9f5;   
+}
+
+.text-link {
+  color: #4b3f7a;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: #07060c;
+  text-decoration: underline;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.accordion-button {
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: #dfddff48;
+  justify-content: center;
+  text-align: center;
+}
+
+.accordion-button::after {
+  position: absolute;
+  right: 1.25rem;
+  margin-left: 0;
+}
+
+.alert-accent{
+  background-color: #aeadc948;
+}
+
+.feature-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 1rem;
+  outline-style: solid;
+  outline-color: #4b3f7a;
+  outline-width: 1px;
+}
+
+.card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(142, 107, 184, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(142, 107, 184, 0.25);
+}
+
+.btn {
+  border-radius: 2rem;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #4b3f7a;
+  box-shadow: 0 0 0 0.25rem rgba(180, 151, 214, 0.35);
+}

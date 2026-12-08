@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="edit-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-accent-2">
+                        <h1 id="edit-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">Edit Profile</h1>
+                        <div class="card-body">
+                            <form method="post" action="{% url 'accounts:edit_profile' %}">
+                                {% csrf_token %}
+                                {{ user_form|crispy }}
+                                {{ profile_form|crispy }}
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn fw-bold theme-accent flex-fill">Save Changes</button>
+                                    <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary flex-fill">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

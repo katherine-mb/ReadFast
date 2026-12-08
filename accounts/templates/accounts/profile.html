@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="profile-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-accent-2">
+                        <h1 id="profile-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">My Profile</h1>
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-4">Username</dt>
+                                <dd class="col-sm-8">{{ user.username }}</dd>
+
+                                <dt class="col-sm-4">Membership</dt>
+                                <dd class="col-sm-8">
+                                    {% if is_plus %}
+                                        ReadFast Plus <i class="bi bi-gem text-color-accent" aria-hidden="true"></i>
+                                    {% elif is_admin %}
+                                        Administrator
+                                    {% else %}
+                                        Standard
+                                    {% endif %}
+                                </dd>
+
+                                <dt class="col-sm-4">Name</dt>
+                                <dd class="col-sm-8">{{ user.first_name }} {{ user.last_name }}</dd>
+
+                                <dt class="col-sm-4">Email</dt>
+                                <dd class="col-sm-8">{{ user.email|default:"Not set" }}</dd>
+
+                                <dt class="col-sm-4">Phone</dt>
+                                <dd class="col-sm-8">{{ profile.phone|default:"Not set" }}</dd>
+
+                                <dt class="col-sm-4">Address</dt>
+                                <dd class="col-sm-8">{{ profile.address|default:"Not set" }}</dd>
+
+                                <dt class="col-sm-4">Favourite genre</dt>
+                                <dd class="col-sm-8">{{ profile.favourite_genre.name|default:"None yet" }}</dd>
+
+                                <dt class="col-sm-4">Member since</dt>
+                                <dd class="col-sm-8">{{ user.date_joined|date:"j F Y" }}</dd>
+                            </dl>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{% url 'accounts:edit_profile' %}" class="btn fw-bold theme-accent">
+                                <i class="bi bi-pencil" aria-hidden="true"></i> Edit Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

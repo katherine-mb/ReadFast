@@ -130,17 +130,23 @@ main {
 }
 
 .book-cover {
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 100%;
 }
 
 .text-color-black {
-    color: #07060c;
+  color: #07060c;
 }
 
 .product-square {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+}
+
+.badge-plus {
+  background-color: #dfddff;
+  color: #3d2f6b;
+  border: 1px solid #b29eea;
 }

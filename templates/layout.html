@@ -67,7 +67,7 @@
                 </form>
 
                 <ul class="navbar-nav fw-bold align-items-lg-center">
-                    {# TODO Day 3: uncomment once the cart exists #}
+                    {# TODO: uncomment once the cart exists #}
                     {# <li class="nav-item"><a class="nav-link" href="{% url 'orders:cart' %}" aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i></a></li> #}
 
                     {% if user.is_authenticated %}
@@ -76,7 +76,7 @@
                                 <i class="bi bi-person-circle" aria-hidden="true"></i>
                                 {{ user.username }}
                                 {% if is_plus %}
-                                    <span class="badge rounded-pill bg-accent text-color-accent">Plus</span>
+                                    <span class="badge rounded-pill badge-plus">Plus</span>
                                 {% endif %}
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
@@ -84,7 +84,7 @@
                                 {# <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My Dashboard</a></li> #}
                                 {# <li><a class="dropdown-item" href="{% url 'accounts:library' %}">My Library</a></li> #}
                                 {# <li><a class="dropdown-item" href="{% url 'orders:history' %}">My Orders</a></li> #}
-                                {# <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li> #}
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
 
                                 {% if is_admin %}
                                     <li><hr class="dropdown-divider"></li>

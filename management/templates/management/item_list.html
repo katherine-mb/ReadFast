@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="manage-title">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <h1 id="manage-title" class="fw-bolder mb-0">Manage Products</h1>
+                {# TODO Thursday: uncomment once the create page exists #}
+                {# <a href="{% url 'management:item_create' %}" class="btn fw-bold theme-accent"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product</a> #}
+            </div>
+
+            <p class="text-body-secondary">{{ items|length }} product{{ items|length|pluralize }}</p>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Cover</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Format</th>
+                            <th scope="col" class="text-end">Price</th>
+                            <th scope="col" class="text-end">Stock</th>
+                            <th scope="col" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            <tr>
+                                <td>
+                                    {% if item.cover %}
+                                        <img src="{{ item.cover.url }}" width="40" class="rounded" alt="">
+                                    {% else %}
+                                        <i class="bi bi-image text-body-secondary fs-4" aria-hidden="true"></i>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'catalogue:item_detail' item.id %}" class="text-link fw-bold">{{ item.title }}</a>
+                                    {% if item.author %}
+                                        <br><span class="small text-body-secondary">{{ item.author }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.category }}</td>
+                                <td>{{ item.get_product_format_display }}</td>
+                                <td class="text-end">&euro;{{ item.price }}</td>
+                                <td class="text-end">
+                                    {% if item.stock < 5 %}
+                                        <span class="badge text-bg-danger">{{ item.stock }}</span>
+                                    {% else %}
+                                        {{ item.stock }}
+                                    {% endif %}
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    {# TODO Thursday: uncomment once the edit and delete pages exist #}
+                                    {# <a href="{% url 'management:item_edit' item.id %}" class="btn btn-sm theme-accent">Edit</a> #}
+                                    {# <a href="{% url 'management:item_delete' item.id %}" class="btn btn-sm btn-outline-danger">Delete</a> #}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center">No products yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+{% endblock %}

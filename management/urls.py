@@ -5,4 +5,5 @@ from . import views
 app_name = "management"
 
 urlpatterns = [
+    path("", views.item_list, name="item_list"),
 ]

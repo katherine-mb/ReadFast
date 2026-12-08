@@ -88,9 +88,9 @@
 
                                 {% if is_admin %}
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><h2 class="dropdown-header h6">Administration</h2></li>
+                                    <li><h2 class="dropdown-header fs-6 fw-bold text-color-accent">Administration</h2></li>
                                     {# TODO Day 3/5: uncomment when the admin pages and analytics exist #}
-                                    {# <li><a class="dropdown-item" href="{% url 'management:item_list' %}">Manage Shop</a></li> #}
+                                    <li><a class="dropdown-item" href="{% url 'management:item_list' %}">Manage Shop</a></li>
                                     {# <li><a class="dropdown-item" href="{% url 'analytics:dashboard' %}">Analytics</a></li> #}
                                     <li><a class="dropdown-item" href="{% url 'admin:index' %}">Django Admin</a></li>
                                 {% endif %}

@@ -1,0 +1,163 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Contact Page{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'catalogue/js/contact.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+    <section class="py-5 text-center" aria-labelledby="contact-title">
+        <div class="container">
+            <h1 id="contact-title" class="fw-bolder text-center mb-4">Contact Us</h1>
+            <p class="fw-standard lead">Please feel free to contact us regarding any questions or feedback you may have that can either help improve our website, or add any new features!</p>
+            <p class="fw-standard lead">Complete the form below in order to stay in touch!</p>
+        </div>
+    </section>
+
+    <section class="py-4 text-center" aria-labelledby="form-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card">
+                        <h2 id="form-title" class="fw-bold card-header bg-accent text-color-accent">Contact Form</h2>
+                        <div class="card-body">
+                            <form method="post" action="{% url 'catalogue:contact' %}">
+                                {% csrf_token %}
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-color-accent" for="contact-name">Name:</label>
+                                    <input type="text" name="name" id="contact-name" maxlength="100" required
+                                           class="form-control{% if form.name.errors %} is-invalid{% endif %}"
+                                           value="{{ form.name.value|default:'' }}">
+                                    {% if form.name.errors %}
+                                        <div class="invalid-feedback">{{ form.name.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-color-accent" for="contact-email">Email:</label>
+                                    <input type="email" name="email" id="contact-email" required
+                                           class="form-control{% if form.email.errors %} is-invalid{% endif %}"
+                                           value="{{ form.email.value|default:'' }}">
+                                    {% if form.email.errors %}
+                                        <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-color-accent" for="contact-subject">Subject:</label>
+                                    <select name="subject" id="contact-subject"
+                                            class="form-select text-center text-muted{% if form.subject.errors %} is-invalid{% endif %}">
+                                        {% for value, label in form.subject.field.choices %}
+                                            {% if form.subject.value == value %}
+                                                <option value="{{ value }}" selected>{{ label }}</option>
+                                            {% else %}
+                                                <option value="{{ value }}">{{ label }}</option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                    {% if form.subject.errors %}
+                                        <div class="invalid-feedback">{{ form.subject.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-color-accent" for="contact-message">Message:</label>
+                                    <textarea name="message" id="contact-message" rows="5" maxlength="2000" required
+                                              class="form-control{% if form.message.errors %} is-invalid{% endif %}">{{ form.message.value|default:'' }}</textarea>
+                                    {% if form.message.errors %}
+                                        <div class="invalid-feedback">{{ form.message.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-lg fw-bold theme-accent">Send Message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if sent %}
+        <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="confirm-title">Message sent</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Thank you, <strong>{{ sent.name }}</strong>! Here is what you wrote:</p>
+                        <dl class="mb-0">
+                            <dt>Email</dt>
+                            <dd>{{ sent.email }}</dd>
+                            <dt>Subject</dt>
+                            <dd>{{ sent.subject }}</dd>
+                            <dt>Message</dt>
+                            <dd class="text-color-accent">{{ sent.message|linebreaksbr }}</dd>
+                        </dl>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn fw-bold theme-accent" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <section class="py-5 text-center" aria-labelledby="map-office">
+        <div class="container">
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-8 col-lg-6">
+                    <h2 class="h4 fw-bold text-center text-color-accent mb-3" id="map-office">Find Us</h2>
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12575.172795045788!2d23.81464711698034!3d38.00528386600362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a199709f059559%3A0xad1dacf4713268b2!2sAmerican%20College%20of%20Greece!5e0!3m2!1sen!2sgr!4v1794143257704!5m2!1sen!2sgr"
+                            title="Map showing our office"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 text-center" aria-labelledby="social-links">
+        <div class="container">
+            <h2 id="social-links" class="fw-bold text-color-accent py-2">Follow Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="row text-center g-3">
+                        <div class="col-3">
+                            <a href="https://www.instagram.com/deree_acg/" class="text-link fs-1" aria-label="Instagram">
+                                <i class="bi bi-instagram" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-3">
+                            <a href="https://www.x.com/DEREE_ACG/" class="text-link fs-1" aria-label="X (Twitter)">
+                                <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-3">
+                            <a href="https://www.facebook.com/DereeTheAmericanCollegeOfGreece/" class="text-link fs-1" aria-label="Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="col-3">
+                            <a href="https://www.github.com/katherine-mb/" class="text-link fs-1" aria-label="GitHub">
+                                <i class="bi bi-github" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

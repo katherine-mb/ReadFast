@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Log In{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="login-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card shadow-accent-2">
+                        <h1 id="login-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">Log In</h1>
+                        <div class="card-body">
+                            {% if next %}
+                                <div class="alert alert-info">Please log in to see that page.</div>
+                            {% endif %}
+
+                            <form method="post" action="{% url 'login' %}">
+                                {% csrf_token %}
+                                {{ form|crispy }}
+                                <input type="hidden" name="next" value="{{ next }}">
+                                <button type="submit" class="btn btn-lg fw-bold theme-accent w-100">Log In</button>
+                            </form>
+                            <p class="text-center mt-3 mb-0">Don't have an account? <a href="{% url 'accounts:register' %}" class="text-link fw-bold">Register here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

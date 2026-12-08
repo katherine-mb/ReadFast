@@ -115,7 +115,7 @@ main {
 }
 
 .btn {
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
@@ -127,4 +127,20 @@ main {
 .form-select:focus {
   border-color: #4b3f7a;
   box-shadow: 0 0 0 0.25rem rgba(180, 151, 214, 0.35);
+}
+
+.book-cover {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    width: 100%;
+}
+
+.text-color-black {
+    color: #07060c;
+}
+
+.product-square {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
 }

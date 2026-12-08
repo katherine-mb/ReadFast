@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="category-title">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'catalogue:shop' %}" class="text-link">Shop</a></li>
+                    {% if category.parent %}
+                        <li class="breadcrumb-item"><a href="{% url 'catalogue:category_detail' category.parent.id %}" class="text-link">{{ category.parent.name }}</a></li>
+                    {% endif %}
+                    <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+                </ol>
+            </nav>
+
+            <h1 id="category-title" class="fw-bolder mb-4">{{ category.name }}</h1>
+
+            {% if sub_categories %}
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    {% for sub in sub_categories %}
+                        <a href="{% url 'catalogue:category_detail' sub.id %}" class="btn btn-sm theme-accent rounded-pill">{{ sub.name }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-4">
+                {% for item in items %}
+                    {% include "catalogue/item_card.html" %}
+                {% empty %}
+                    <p>No products in this category yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

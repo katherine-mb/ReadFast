@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="shop-title">
+        <div class="container">
+            <h1 id="shop-title" class="fw-bolder text-center mb-4"><b class="text-color-black">Read<span class="fst-italic text-color-accent fw-bold">Fast</span></b> Shop</h1>
+
+            <h2 class="h4 fw-bold mb-3">Browse by category</h2>
+            <div class="row g-3 mb-5">
+                {% for category in categories %}
+                    <div class="col-6 col-md-4 col-lg">
+                        <a href="{% url 'catalogue:category_detail' category.id %}" class="btn theme-accent w-100 py-3 fw-bold">
+                            {{ category.name }}
+                            {% if category.members_only %}<i class="bi bi-gem ms-1" aria-hidden="true"></i>{% endif %}
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <h2 class="h4 fw-bold mb-3">New arrivals</h2>
+            <div class="row g-4">
+                {% for item in newest_items %}
+                    {% include "catalogue/item_card.html" %}
+                {% empty %}
+                    <p>No products yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

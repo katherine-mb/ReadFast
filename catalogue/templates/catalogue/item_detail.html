@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ item.title }}{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="item-title">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'catalogue:shop' %}" class="text-link">Shop</a></li>
+                    {% if item.category.parent %}
+                        <li class="breadcrumb-item"><a href="{% url 'catalogue:category_detail' item.category.parent.id %}" class="text-link">{{ item.category.parent.name }}</a></li>
+                    {% endif %}
+                    <li class="breadcrumb-item"><a href="{% url 'catalogue:category_detail' item.category.id %}" class="text-link">{{ item.category.name }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ item.title }}</li>
+                </ol>
+            </nav>
+
+            <div class="row g-5">
+                <div class="col-8 col-sm-6 col-md-3 mx-auto mx-md-0">
+                    {% if item.cover %}
+                        {% if item.product_format == "accessory" %}
+                            <img src="{{ item.cover.url }}" class="img-fluid rounded-4 shadow-accent-2 product-square" alt="{{ item.title }}">
+                        {% else %}
+                            <img src="{{ item.cover.url }}" class="img-fluid rounded-4 shadow-accent-2 book-cover" alt="Cover of {{ item.title }}">
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+                <div class="col-12 col-md-8">
+                    <span class="badge rounded-pill bg-accent text-color-accent mb-2">{{ item.get_product_format_display }}</span>
+                    <h1 id="item-title" class="fw-bolder">{{ item.title }}</h1>
+                    {% if item.author %}
+                        <p class="lead">by {{ item.author }}</p>
+                    {% endif %}
+                    <p class="fs-3 fw-bold">&euro;{{ item.price }}</p>
+                    <p>{{ item.description }}</p>
+
+                    <dl class="row">
+                        <dt class="col-sm-3">Category</dt>
+                        <dd class="col-sm-9">{{ item.category }}</dd>
+                        {% if item.page_count %}
+                            <dt class="col-sm-3">Pages</dt>
+                            <dd class="col-sm-9">{{ item.page_count }}</dd>
+                        {% endif %}
+                        <dt class="col-sm-3">Availability</dt>
+                        <dd class="col-sm-9">
+                            {% if item.stock > 0 %}In stock{% else %}Out of stock{% endif %}
+                        </dd>
+                    </dl>
+
+                    <!-- TODO: Add to cart button should go here -->
+                    <!-- TODO: star ratings should go here -->
+                </div>
+            </div>
+
+            <!-- TODO: "You might also like" recommendations should go here -->
+        </div>
+    </section>
+{% endblock %}

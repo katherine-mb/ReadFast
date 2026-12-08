@@ -13,34 +13,109 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg">
-            <div class="container">
-                <a class="navbar-brand" href="{% url 'catalogue:index' %}">ReadFast</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#main-nav" aria-controls="main-nav"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="main-nav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="{% url 'catalogue:index' %}">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'catalogue:about' %}">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'catalogue:contact' %}">Contact</a></li>
-                        {% if user.is_authenticated %}
-                            <li class="nav-item">
-                                <form action="{% url 'logout' %}" method="post">
-                                    {% csrf_token %}
-                                    <button type="submit" class="btn btn-link nav-link">Log out</button>
-                                </form>
-                            </li>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-accent">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center fs-1 fw-medium" href="{% url 'catalogue:index' %}">
+                <img src="{% static 'catalogue/images/ReadFast-logo.png' %}" width="50" height="50" class="me-2" alt="">
+                Read<span class="fst-italic text-color-accent fw-bold">Fast</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent" aria-controls="navbarContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-lg-auto fw-bold">
+                    <li class="nav-item">
+                        {% if request.resolver_match.url_name == "index" %}
+                            <a class="nav-link active" aria-current="page" href="{% url 'catalogue:index' %}">Home</a>
                         {% else %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+                            <a class="nav-link" href="{% url 'catalogue:index' %}">Home</a>
                         {% endif %}
-                    </ul>
-                </div>
+                    </li>
+                    <li class="nav-item">
+                        {% if request.resolver_match.url_name == "shop" %}
+                            <a class="nav-link active" aria-current="page" href="{% url 'catalogue:shop' %}">Shop</a>
+                        {% else %}
+                            <a class="nav-link" href="{% url 'catalogue:shop' %}">Shop</a>
+                        {% endif %}
+                    </li>
+                    <li class="nav-item">
+                        {% if request.resolver_match.url_name == "about" %}
+                            <a class="nav-link active" aria-current="page" href="{% url 'catalogue:about' %}">About</a>
+                        {% else %}
+                            <a class="nav-link" href="{% url 'catalogue:about' %}">About</a>
+                        {% endif %}
+                    </li>
+                    <li class="nav-item">
+                        {% if request.resolver_match.url_name == "contact" %}
+                            <a class="nav-link active" aria-current="page" href="{% url 'catalogue:contact' %}">Contact</a>
+                        {% else %}
+                            <a class="nav-link" href="{% url 'catalogue:contact' %}">Contact</a>
+                        {% endif %}
+                    </li>
+                </ul>
+
+                <form class="d-flex my-2 my-lg-0 me-lg-3" role="search" method="get" action="{% url 'catalogue:search' %}">
+                    <label for="nav-search" class="visually-hidden">Search titles or authors</label>
+                    <input type="search" name="q" id="nav-search" class="form-control me-2" placeholder="Search titles or authors">
+                    <button type="submit" class="btn theme-accent" aria-label="Search">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <ul class="navbar-nav fw-bold align-items-lg-center">
+                    {# TODO Day 3: uncomment once the cart exists #}
+                    {# <li class="nav-item"><a class="nav-link" href="{% url 'orders:cart' %}" aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i></a></li> #}
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle btn btn-link fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle" aria-hidden="true"></i>
+                                {{ user.username }}
+                                {% if is_plus %}
+                                    <span class="badge rounded-pill bg-accent text-color-accent">Plus</span>
+                                {% endif %}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {# TODO Day 2/4: uncomment each link as its page is built #}
+                                {# <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My Dashboard</a></li> #}
+                                {# <li><a class="dropdown-item" href="{% url 'accounts:library' %}">My Library</a></li> #}
+                                {# <li><a class="dropdown-item" href="{% url 'orders:history' %}">My Orders</a></li> #}
+                                {# <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li> #}
+
+                                {% if is_admin %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h2 class="dropdown-header h6">Administration</h2></li>
+                                    {# TODO Day 3/5: uncomment when the admin pages and analytics exist #}
+                                    {# <li><a class="dropdown-item" href="{% url 'management:item_list' %}">Manage Shop</a></li> #}
+                                    {# <li><a class="dropdown-item" href="{% url 'analytics:dashboard' %}">Analytics</a></li> #}
+                                    <li><a class="dropdown-item" href="{% url 'admin:index' %}">Django Admin</a></li>
+                                {% endif %}
+
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">Log out</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Log in</a>
+                        </li>
+                        {# TODO Day 2 part 2: uncomment once registration exists #}
+                        {# <li class="nav-item"><a class="btn theme-accent ms-lg-2" href="{% url 'accounts:register' %}">Register</a></li> #}
+                    {% endif %}
+                </ul>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
+</header>
 
     <main>
         {% block content %}{% endblock %}

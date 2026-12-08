@@ -1,9 +1,9 @@
 from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-
+from decimal import Decimal, InvalidOperation
 from .forms import ContactForm
-from .models import Category, Item, ItemView
+from .models import Category, Item, ItemView, SearchLog
 from .roles import can_see_members_only
 
 
@@ -96,3 +96,68 @@ def item_detail(request, item_id):
         ItemView.objects.create(user=None, item=item)
 
     return render(request, "catalogue/item_detail.html", {"item": item})
+
+def search(request):
+    # Read every filter from the address, e.g. /search/?q=maas&format=paperback&max_price=15
+    query = request.GET.get("q", "").strip()
+    selected_format = request.GET.get("format", "")
+    selected_category = request.GET.get("category", "")
+    min_price = request.GET.get("min_price", "").strip()
+    max_price = request.GET.get("max_price", "").strip()
+    in_stock = request.GET.get("in_stock", "")
+
+    items = Item.objects.all()
+
+    # Early releases only appear for Plus members and administrators
+    if can_see_members_only(request.user) == False:
+        items = items.filter(category__members_only=False)
+
+    # Search by title OR author
+    if query != "":
+        items = items.filter(Q(title__icontains=query) | Q(author__icontains=query))
+
+        # Save the search term for the analytics dashboard
+        if request.user.is_authenticated:
+            SearchLog.objects.create(user=request.user, term=query)
+        else:
+            SearchLog.objects.create(user=None, term=query)
+
+    # Each filter is only applied if the user filled it in
+    if selected_format != "":
+        items = items.filter(product_format=selected_format)
+
+    if selected_category != "":
+        if selected_category.isdigit():
+            items = items.filter(category__id=int(selected_category))
+
+    if min_price != "":
+        try:
+            items = items.filter(price__gte=Decimal(min_price))
+        except InvalidOperation:
+            messages.warning(request, "Minimum price must be a number.")
+
+    if max_price != "":
+        try:
+            items = items.filter(price__lte=Decimal(max_price))
+        except InvalidOperation:
+            messages.warning(request, "Maximum price must be a number.")
+
+    if in_stock == "on":
+        items = items.filter(stock__gt=0)
+
+    # Genres for the dropdown are the sub-categories
+    genres = Category.objects.filter(parent__isnull=False)
+    if can_see_members_only(request.user) == False:
+        genres = genres.filter(members_only=False)
+
+    return render(request, "catalogue/search.html", {
+        "items": items.order_by("title"),
+        "query": query,
+        "selected_format": selected_format,
+        "selected_category": selected_category,
+        "min_price": min_price,
+        "max_price": max_price,
+        "in_stock": in_stock,
+        "format_choices": Item.FORMAT_CHOICES,
+        "genres": genres,
+    })

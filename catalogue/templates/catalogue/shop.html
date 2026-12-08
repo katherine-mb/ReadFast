@@ -20,6 +20,7 @@
             </div>
 
             <h2 class="h4 fw-bold mb-3">New arrivals</h2>
+            <p class="mb-5"><a href="{% url 'catalogue:search' %}" class="text-link fw-bold">Search and filter all products <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
             <div class="row g-4">
                 {% for item in newest_items %}
                     {% include "catalogue/item_card.html" %}

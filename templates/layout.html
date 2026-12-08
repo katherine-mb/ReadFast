@@ -1,25 +1,26 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Home{% endblock %} | ReadFast</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <script src="{% static 'catalogue/js/theme.js' %}"></script>
     <link rel="stylesheet" href="{% static 'catalogue/css/styles.css' %}">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     {% block scripts %}{% endblock %}
 </head>
 <body>
     <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-accent">
-        <div class="container-fluid">
-            <a class="navbar-brand d-flex align-items-center fs-1 fw-medium" href="{% url 'catalogue:index' %}">
-                <img src="{% static 'catalogue/images/ReadFast-logo.png' %}" width="50" height="50" class="me-2" alt="">
-                Read<span class="fst-italic text-color-accent fw-bold">Fast</span>
-            </a>
-
+        <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-accent">        
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center fs-1 fw-medium" href="{% url 'catalogue:index' %}">
+                    <img src="{% static 'catalogue/images/ReadFast-logo.png' %}" width="50" height="50" class="me-2" alt="">
+                    Read<span class="fst-italic text-color-accent fw-bold">Fast</span>
+                </a>
+            
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarContent" aria-controls="navbarContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -67,6 +68,13 @@
                 </form>
 
                 <ul class="navbar-nav fw-bold align-items-lg-center">
+
+                    <li class="nav-item">
+                        <button type="button" id="theme-toggle" class="btn btn-link nav-link" aria-label="Toggle dark mode">
+                            <i id="theme-toggle-icon" class="bi bi-moon-stars text-color-accent" aria-hidden="true"></i>
+                        </button>
+                    </li>
+
                     {# TODO: uncomment once the cart exists #}
                     {# <li class="nav-item"><a class="nav-link" href="{% url 'orders:cart' %}" aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i></a></li> #}
 

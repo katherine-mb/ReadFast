@@ -150,3 +150,57 @@ main {
   color: #3d2f6b;
   border: 1px solid #b29eea;
 }
+
+/* dark mode styles */
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6,
+[data-bs-theme="dark"] .h1,
+[data-bs-theme="dark"] .h2,
+[data-bs-theme="dark"] .h3,
+[data-bs-theme="dark"] .h4,
+[data-bs-theme="dark"] .h5,
+[data-bs-theme="dark"] .h6 {
+  color: #e2dbff;
+}
+
+[data-bs-theme="dark"] .text-color-accent,
+[data-bs-theme="dark"] .text-link {
+  color: #cfc6f7;
+}
+
+[data-bs-theme="dark"] .text-link:hover {
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .text-color-black {
+  color: #f1eefc;
+}
+
+[data-bs-theme="dark"] .bg-accent {
+  background-color: rgba(178, 158, 234, 0.15);
+}
+
+[data-bs-theme="dark"] .text-color-accent,
+[data-bs-theme="dark"] .text-link {
+  color: #e2dbff;
+}
+
+.navbar-brand .brand-read {
+  color: #07060c;
+}
+
+.navbar-brand .brand-fast {
+  color: #8e7ebb;
+}
+
+[data-bs-theme="dark"] .navbar-brand .brand-read {
+  color: #f1eefc;
+}
+
+[data-bs-theme="dark"] .navbar-brand .brand-fast {
+  color: #c3b4f5;
+}

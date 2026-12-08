@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <section class="py-5 text-center" aria-labelledby="welcome-title">
+        <div class="container">
+            <h1 id="welcome-title" class="fw-bolder mb-4">Welcome to <a href="{% url 'catalogue:index' %}" class="text-link"><b>Read<span class="fst-italic text-color-accent fw-bold">Fast</span></b></a></h1>
+            <p class="lead fw-standard">Buy it, track it, finish it! <a href="{% url 'catalogue:index' %}" class="text-link"><b>Read<span class="fst-italic text-color-accent fw-bold">Fast</span></b></a> is the bookshop made for book lovers who actually want to get through their TBR. Find your next read, track your progress page by page, and discover new favourites picked just for you.</p>
+            <p class="lead fw-medium"><em>To get started, click below:</em></p>
+
+            <!-- TODO: change to catalogue:shop once the Shop page exists -->
+            <a href="{% url 'catalogue:index' %}" class="btn btn-lg fw-bold theme-accent">Browse the Shop</a>
+            <p class="lead fw-medium">or</p>
+            <!-- TODO: change to accounts:library once My Library exists -->
+            <a href="{% url 'catalogue:index' %}" class="btn btn-lg fw-bold theme-accent">Open My Library</a>
+        </div>
+    </section>
+
+    <section class="py-5 bg-accent text-center" aria-labelledby="features-title">
+        <div class="container">
+            <h2 id="features-title" class="text-center py-5 fw-bold">Features</h2>
+
+            <!-- TODO: swap the icons for screenshots of the finished pages -->
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <i class="bi bi-search display-4 text-color-accent" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-medium mt-3">Shop and Search</h3>
+                            <p class="card-text">Browse fiction, non-fiction, accessories and gifts. Search by title or author and filter by format, genre and price.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <i class="bi bi-journal-bookmark display-4 text-color-accent" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-medium mt-3">My Library</h3>
+                            <p class="card-text">Every book you buy lands in your library. Log the pages you've read, set your pages per day, and see when you'll finish.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <i class="bi bi-stars display-4 text-color-accent" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-medium mt-3">Ratings and Recommendations</h3>
+                            <p class="card-text">Rate the books you read, and we'll recommend what to pick up next based on the genres and authors you love.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <i class="bi bi-gem display-4 text-color-accent" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-medium mt-3">ReadFast Plus</h3>
+                            <p class="card-text">Plus members get 10% off every order and early access to new releases before anyone else.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

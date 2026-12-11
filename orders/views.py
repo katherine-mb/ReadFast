@@ -1,7 +1,10 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from accounts.models import ReadingProgress
+from .models import Order, OrderItem
 from catalogue.models import Item
 from catalogue.roles import can_see_members_only
 
@@ -92,3 +95,70 @@ def remove_from_cart(request, item_id):
         messages.success(request, "The item was removed from your cart.")
 
     return redirect("orders:cart")
+
+@login_required
+def checkout(request):
+    summary = get_cart_summary(request)
+
+    if len(summary["lines"]) == 0:
+        messages.info(request, "Your cart is empty.")
+        return redirect("orders:cart")
+
+    if request.method == "POST":
+        # check stock again bc it may have changed since the items were added to the cart
+        for line in summary["lines"]:
+            if line["quantity"] > line["item"].stock:
+                messages.error(request, f'Sorry, only {line["item"].stock} of "{line["item"].title}" left. Please update your cart.')
+                return redirect("orders:cart")
+
+        # either the whole order is saved, or nothing is
+        with transaction.atomic():
+            order = Order.objects.create(
+                user=request.user,
+                subtotal=summary["subtotal"],
+                discount=summary["discount"],
+                total=summary["total"],
+            )
+
+            for line in summary["lines"]:
+                item = line["item"]
+                quantity = line["quantity"]
+
+                # copy the title and price so the order stays correct if the product changes later
+                OrderItem.objects.create(
+                    order=order,
+                    item=item,
+                    title_at_purchase=item.title,
+                    price_at_purchase=item.price,
+                    quantity=quantity,
+                )
+
+                item.stock = item.stock - quantity
+                item.save()
+
+                # books with pages go into my library (once, even if bought again)
+                if item.page_count is not None:
+                    ReadingProgress.objects.get_or_create(user=request.user, item=item)
+
+        # empty the cart
+        save_cart(request, {})
+
+        messages.success(request, f"Thank you! Your order #{order.id} has been placed.")
+        return redirect("orders:order_detail", order_id=order.id)
+
+    # show the review page with the "Place order" button
+    return render(request, "orders/checkout.html", summary)
+
+
+@login_required
+def order_history(request):
+    #only the logged in users own orders newest first
+    orders = request.user.orders.prefetch_related("order_items").order_by("-created_at")
+    return render(request, "orders/order_history.html", {"orders": orders})
+
+
+@login_required
+def order_detail(request, order_id):
+    #user=request.user means typing someone elses order number gives a 404
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    return render(request, "orders/order_detail.html", {"order": order})

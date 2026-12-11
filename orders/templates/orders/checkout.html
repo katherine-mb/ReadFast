@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="checkout-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-7">
+                    <div class="card shadow-accent-2">
+                        <h1 id="checkout-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">Review your order</h1>
+                        <div class="card-body">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Product</th>
+                                        <th scope="col" class="text-center">Qty</th>
+                                        <th scope="col" class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for line in lines %}
+                                        <tr>
+                                            <td>{{ line.item.title }}</td>
+                                            <td class="text-center">{{ line.quantity }}</td>
+                                            <td class="text-end">&euro;{{ line.line_total }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+
+                            <dl class="row mb-3">
+                                <dt class="col-7 fw-normal">Subtotal</dt>
+                                <dd class="col-5 text-end">&euro;{{ subtotal }}</dd>
+                                {% if discount > 0 %}
+                                    <dt class="col-7 fw-normal">ReadFast Plus (10% off)</dt>
+                                    <dd class="col-5 text-end">&minus;&euro;{{ discount }}</dd>
+                                {% endif %}
+                                <dt class="col-7 fs-5">Total</dt>
+                                <dd class="col-5 text-end fs-5 fw-bold">&euro;{{ total }}</dd>
+                            </dl>
+
+                            <p class="small text-body-secondary">This is a demo shop: no payment is taken.</p>
+
+                            <form method="post" action="{% url 'orders:checkout' %}">
+                                {% csrf_token %}
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-lg fw-bold theme-accent flex-fill">Place order</button>
+                                    <a href="{% url 'orders:cart' %}" class="btn btn-lg btn-outline-accent flex-fill">Back to cart</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

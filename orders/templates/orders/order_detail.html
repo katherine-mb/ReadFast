@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="order-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-7">
+                    <div class="card shadow-accent-2">
+                        <h1 id="order-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">Order #{{ order.id }}</h1>
+                        <div class="card-body">
+                            <p class="text-body-secondary">Placed on {{ order.created_at|date:"j F Y, H:i" }}</p>
+
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Product</th>
+                                        <th scope="col" class="text-center">Qty</th>
+                                        <th scope="col" class="text-end">Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for line in order.order_items.all %}
+                                        <tr>
+                                            <td>
+                                                {% if line.item %}
+                                                    <a href="{% url 'catalogue:item_detail' line.item.id %}" class="text-link">{{ line.title_at_purchase }}</a>
+                                                {% else %}
+                                                    {{ line.title_at_purchase }} <span class="small text-body-secondary">(no longer sold)</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-center">{{ line.quantity }}</td>
+                                            <td class="text-end">&euro;{{ line.price_at_purchase }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+
+                            <dl class="row mb-3">
+                                <dt class="col-7 fw-normal">Subtotal</dt>
+                                <dd class="col-5 text-end">&euro;{{ order.subtotal }}</dd>
+                                {% if order.discount > 0 %}
+                                    <dt class="col-7 fw-normal">ReadFast Plus discount</dt>
+                                    <dd class="col-5 text-end">&minus;&euro;{{ order.discount }}</dd>
+                                {% endif %}
+                                <dt class="col-7 fs-5">Total</dt>
+                                <dd class="col-5 text-end fs-5 fw-bold">&euro;{{ order.total }}</dd>
+                            </dl>
+
+                            <a href="{% url 'orders:history' %}" class="btn btn-outline-accent fw-bold w-100">Back to My Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

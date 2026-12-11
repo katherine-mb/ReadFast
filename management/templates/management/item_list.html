@@ -52,9 +52,8 @@
                                     {% endif %}
                                 </td>
                                 <td class="text-end text-nowrap">
-                                    {# TODO Thursday: uncomment once the edit and delete pages exist #}
-                                    {# <a href="{% url 'management:item_edit' item.id %}" class="btn btn-sm theme-accent">Edit</a> #}
-                                    {# <a href="{% url 'management:item_delete' item.id %}" class="btn btn-sm btn-outline-danger">Delete</a> #}
+                                    <a href="{% url 'management:item_edit' item.id %}" class="btn btn-sm theme-accent">Edit</a>
+                                    <a href="{% url 'management:item_delete' item.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
                                 </td>
                             </tr>
                         {% empty %}

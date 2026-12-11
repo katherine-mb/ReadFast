@@ -128,8 +128,41 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="container py-4 border-top">
-        <p class="mb-0">&copy; 2026 ReadFast</p>
+    <footer class="bg-accent shadow-accent mt-auto">
+        <div class="container-fluid p-4">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0 d-flex justify-content-center align-items-center">
+                    <a href="{% url 'catalogue:index' %}">
+                        <img src="{% static 'catalogue/images/ReadFast-logo-full.png' %}" class="footer-logo img-fluid" alt="ReadFast Book Store, back to home">
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0 text-center">
+                    <h2 class="h5 fw-bold">Explore</h2>
+                    <ul class="list-unstyled mb-0 fw-medium">
+                        <li><a href="{% url 'catalogue:index' %}" class="text-link">Home</a></li>
+                        <li><a href="{% url 'catalogue:shop' %}" class="text-link">Shop</a></li>
+                        <li><a href="{% url 'catalogue:search' %}" class="text-link">Search</a></li>
+                        <li><a href="{% url 'catalogue:about' %}" class="text-link">About</a></li>
+                        <li><a href="{% url 'catalogue:contact' %}" class="text-link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0 text-center">
+                    <h2 class="h5 fw-bold">Social</h2>
+                    <ul class="list-unstyled mb-0 fw-medium">
+                        <li><a href="https://www.instagram.com/deree_acg/" class="text-link"><i class="bi bi-instagram me-1" aria-hidden="true"></i>Instagram</a></li>
+                        <li><a href="https://www.x.com/DEREE_ACG/" class="text-link"><i class="bi bi-twitter-x me-1" aria-hidden="true"></i>X (Twitter)</a></li>
+                        <li><a href="https://www.facebook.com/DereeTheAmericanCollegeOfGreece/" class="text-link"><i class="bi bi-facebook me-1" aria-hidden="true"></i>Facebook</a></li>
+                        <li><a href="https://www.github.com/katherine-mb/" class="text-link"><i class="bi bi-github me-1" aria-hidden="true"></i>GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center p-3 bg-accent-2">
+            &copy; 2026 ReadFast. All rights reserved.
+        </div>
     </footer>
 </body>
 </html>

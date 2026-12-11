@@ -204,3 +204,9 @@ main {
 [data-bs-theme="dark"] .navbar-brand .brand-fast {
   color: #c3b4f5;
 }
+
+.footer-logo {
+    width: 250px;
+    max-width: 250%;
+    height: auto;
+}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="form-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-accent-2">
+                        <h1 id="form-title" class="h2 fw-bold card-header bg-accent text-color-accent text-center">Edit {{ account.username }}</h1>
+                        <div class="card-body">
+                            {% if account.is_superuser %}
+                                <div class="alert alert-info small">This is a superuser account, so it keeps full access whatever role is chosen.</div>
+                            {% endif %}
+                            <form method="post">
+                                {% csrf_token %}
+                                {{ form|crispy }}
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn fw-bold theme-accent flex-fill">Save</button>
+                                    <a href="{% url 'management:user_list' %}" class="btn btn-outline-secondary flex-fill">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

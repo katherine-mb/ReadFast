@@ -1,5 +1,5 @@
 from django import forms
-
+from django.contrib.auth.models import User
 from catalogue.models import Item, Category
 
 
@@ -54,3 +54,38 @@ class CategoryForm(forms.ModelForm):
                 if self.instance.children.exists():
                     raise forms.ValidationError("This category has sub-categories, so it must stay top-level.")
         return parent
+
+class UserAdminForm(forms.ModelForm):
+    ROLE_CHOICES = [
+        ("Users", "User"),
+        ("ReadFast Plus", "ReadFast Plus member"),
+        ("Administrators", "Administrator"),
+    ]
+
+    # Not a field on the User model: the role is the group the user belongs to
+    role = forms.ChoiceField(choices=ROLE_CHOICES)
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email", "is_active"]
+        labels = {
+            "is_active": "Active (untick to block this account from logging in)",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Pre-select the user's current role
+        if self.instance.id is not None:
+            if self.instance.groups.filter(name="Administrators").exists():
+                self.fields["role"].initial = "Administrators"
+            elif self.instance.groups.filter(name="ReadFast Plus").exists():
+                self.fields["role"].initial = "ReadFast Plus"
+            else:
+                self.fields["role"].initial = "Users"
+
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+        other_users = User.objects.filter(email__iexact=email).exclude(id=self.instance.id)
+        if email != "" and other_users.exists():
+            raise forms.ValidationError("Another account already uses this email.")
+        return email

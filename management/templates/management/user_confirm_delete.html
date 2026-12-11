@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete User{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="delete-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-exclamation-triangle display-4 text-danger" aria-hidden="true"></i>
+                            <h1 id="delete-title" class="h3 fw-bold mt-3">Delete "{{ account.username }}"?</h1>
+                            <p>This permanently deletes the account <strong>and its orders, ratings and library</strong>. To block someone without losing their history, edit the account and untick "Active" instead.</p>
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-danger fw-bold flex-fill">Yes, delete it</button>
+                                    <a href="{% url 'management:user_list' %}" class="btn btn-outline-secondary flex-fill">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="cart-title">
+        <div class="container">
+            <h1 id="cart-title" class="fw-bolder mb-4">Your Cart</h1>
+
+            {% if lines %}
+                <div class="row g-4">
+                    <div class="col-12 col-lg-8">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Product</th>
+                                        <th scope="col" class="text-end">Price</th>
+                                        <th scope="col" class="text-center">Quantity</th>
+                                        <th scope="col" class="text-end">Total</th>
+                                        <th scope="col"><span class="visually-hidden">Remove</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for line in lines %}
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'catalogue:item_detail' line.item.id %}" class="text-link fw-bold">{{ line.item.title }}</a>
+                                                {% if line.item.author %}
+                                                    <br><span class="small text-body-secondary">{{ line.item.author }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end">&euro;{{ line.item.price }}</td>
+                                            <td class="text-center">
+                                                <form method="post" action="{% url 'orders:update_cart' line.item.id %}" class="d-flex justify-content-center gap-1">
+                                                    {% csrf_token %}
+                                                    <label for="qty-{{ line.item.id }}" class="visually-hidden">Quantity of {{ line.item.title }}</label>
+                                                    <input type="number" name="quantity" id="qty-{{ line.item.id }}" value="{{ line.quantity }}" min="0" max="{{ line.item.stock }}" class="form-control form-control-sm" style="width: 4.5rem;">
+                                                    <button type="submit" class="btn btn-sm btn-outline-accent">Update</button>
+                                                </form>
+                                            </td>
+                                            <td class="text-end fw-bold">&euro;{{ line.line_total }}</td>
+                                            <td class="text-end">
+                                                <form method="post" action="{% url 'orders:remove_from_cart' line.item.id %}">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove {{ line.item.title }}">
+                                                        <i class="bi bi-trash" aria-hidden="true"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <div class="card shadow-accent-2">
+                            <div class="card-body">
+                                <h2 class="h5 fw-bold mb-3">Order summary</h2>
+                                <dl class="row mb-0">
+                                    <dt class="col-7 fw-normal">Subtotal ({{ item_count }} item{{ item_count|pluralize }})</dt>
+                                    <dd class="col-5 text-end">&euro;{{ subtotal }}</dd>
+                                    {% if discount > 0 %}
+                                        <dt class="col-7 fw-normal">ReadFast Plus (10% off)</dt>
+                                        <dd class="col-5 text-end">&minus;&euro;{{ discount }}</dd>
+                                    {% endif %}
+                                    <dt class="col-7 fs-5">Total</dt>
+                                    <dd class="col-5 text-end fs-5 fw-bold">&euro;{{ total }}</dd>
+                                </dl>
+                                {# Next: the checkout button goes here #}
+                                <a href="{% url 'catalogue:shop' %}" class="btn btn-outline-accent fw-bold w-100 mt-3">Continue shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-cart3 display-1 text-color-accent" aria-hidden="true"></i>
+                    <p class="lead mt-3">Your cart is empty.</p>
+                    <a href="{% url 'catalogue:shop' %}" class="btn btn-lg fw-bold theme-accent">Browse the Shop</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

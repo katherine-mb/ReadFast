@@ -67,7 +67,7 @@
                     </button>
                 </form>
 
-                <ul class="navbar-nav fw-bold align-items-lg-center">
+                <ul class="navbar-nav fw-bold align-items-lg-center gap-lg-3">
 
                     <li class="nav-item">
                         <button type="button" id="theme-toggle" class="btn btn-link nav-link" aria-label="Toggle dark mode">
@@ -75,8 +75,14 @@
                         </button>
                     </li>
 
-                    {# TODO: uncomment once the cart exists #}
-                    {# <li class="nav-item"><a class="nav-link" href="{% url 'orders:cart' %}" aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i></a></li> #}
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{% url 'orders:cart' %}" aria-label="Cart, {{ cart_count }} item{{ cart_count|pluralize }}">
+                            <i class="bi bi-cart3 fs-5" aria-hidden="true"></i>
+                            {% if cart_count > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill badge-plus">{{ cart_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>                   
 
                     {% if user.is_authenticated %}
                         <li class="nav-item dropdown">
@@ -97,7 +103,6 @@
                                 {% if is_admin %}
                                     <li><hr class="dropdown-divider"></li>
                                     <li><h2 class="dropdown-header fs-6 fw-bold text-color-accent">Administration</h2></li>
-                                    {# TODO Day 3/5: uncomment when the admin pages and analytics exist #}
                                     <li><a class="dropdown-item" href="{% url 'management:item_list' %}">Manage Shop</a></li>
                                     {# <li><a class="dropdown-item" href="{% url 'analytics:dashboard' %}">Analytics</a></li> #}
                                     <li><a class="dropdown-item" href="{% url 'admin:index' %}">Django Admin</a></li>
@@ -125,6 +130,26 @@
 </header>
 
     <main>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    {% if "cart" in message.tags %}
+                        {# Cart messages are shown next to the Add to cart button instead #}
+                    {% elif message.level_tag == "error" %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-{{ message.level_tag }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 

@@ -27,7 +27,7 @@
                     {% endif %}
                 </div>
 
-                <div class="col-12 col-md-8">
+                <div class="col-12 col-md-9">
                     <span class="badge rounded-pill bg-accent text-color-accent mb-2">{{ item.get_product_format_display }}</span>
                     <h1 id="item-title" class="fw-bolder">{{ item.title }}</h1>
                     {% if item.author %}
@@ -49,7 +49,35 @@
                         </dd>
                     </dl>
 
-                    <!-- TODO: Add to cart button should go here -->
+                    {% if item.stock > 0 %}
+                        <form method="post" action="{% url 'orders:add_to_cart' item.id %}" class="d-flex flex-wrap align-items-end gap-2 mb-4">
+                            {% csrf_token %}
+                            <div>
+                                <label for="add-quantity" class="form-label fw-bold mb-1">Quantity</label>
+                                <input type="number" name="quantity" id="add-quantity" value="1" min="1" max="{{ item.stock }}" class="form-control" style="width: 5.5rem;">
+                            </div>
+                            <button type="submit" class="btn btn-lg fw-bold theme-accent">
+                                <i class="bi bi-cart-plus" aria-hidden="true"></i> Add to cart
+                            </button>
+                        </form>
+                    {% else %}
+                        <p class="text-danger fw-bold mb-4">Out of stock</p>
+                    {% endif %}
+
+                    {% for message in messages %}
+                        {% if "cart" in message.tags %}
+                            {% if message.level_tag == "error" %}
+                                <div class="alert alert-danger py-2" role="status">{{ message }}</div>
+                            {% else %}
+                                <div class="alert alert-{{ message.level_tag }} py-2 d-flex flex-wrap align-items-center gap-2" role="status">
+                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                    <span>{{ message }}</span>
+                                    <a href="{% url 'orders:cart' %}" class="alert-link ms-auto">View cart</a>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
                     <!-- TODO: star ratings should go here -->
                 </div>
             </div>

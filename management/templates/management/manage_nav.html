@@ -1,0 +1,21 @@
+<div class="d-flex flex-wrap gap-2 mb-4">
+    {% if request.resolver_match.url_name == "item_list" %}
+        <a class="btn fw-bold theme-accent" aria-current="page" href="{% url 'management:item_list' %}">
+            <i class="bi bi-book" aria-hidden="true"></i> Products
+        </a>
+    {% else %}
+        <a class="btn fw-bold btn-outline-accent" href="{% url 'management:item_list' %}">
+            <i class="bi bi-book" aria-hidden="true"></i> Products
+        </a>
+    {% endif %}
+
+    {% if request.resolver_match.url_name == "category_list" %}
+        <a class="btn fw-bold theme-accent" aria-current="page" href="{% url 'management:category_list' %}">
+            <i class="bi bi-tags" aria-hidden="true"></i> Categories
+        </a>
+    {% else %}
+        <a class="btn fw-bold btn-outline-accent" href="{% url 'management:category_list' %}">
+            <i class="bi bi-tags" aria-hidden="true"></i> Categories
+        </a>
+    {% endif %}
+</div>

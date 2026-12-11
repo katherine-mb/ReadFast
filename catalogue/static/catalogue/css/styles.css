@@ -206,7 +206,21 @@ main {
 }
 
 .footer-logo {
-    width: 250px;
-    max-width: 250%;
-    height: auto;
+  width: 250px;
+  max-width: 250%;
+  height: auto;
+}
+
+.btn-outline-accent {
+  --bs-btn-color: #4b3f7a;
+  --bs-btn-border-color: #b29eea;
+  --bs-btn-hover-color: #4b3f7a;
+  --bs-btn-hover-bg: #dfddff;
+  --bs-btn-hover-border-color: #b29eea;
+  --bs-btn-border-radius: 2rem;
+}
+
+[data-bs-theme="dark"] .btn-outline-accent {
+  --bs-btn-color: #e2dbff;
+  --bs-btn-border-color: #8e7ebb;
 }

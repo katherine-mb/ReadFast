@@ -10,11 +10,23 @@
             <p class="lead fw-standard">Buy it, track it, finish it! <a href="{% url 'catalogue:index' %}" class="text-link"><b>Read<span class="fst-italic text-color-accent fw-bold">Fast</span></b></a> is the bookshop made for book lovers who actually want to get through their TBR. Find your next read, track your progress page by page, and discover new favourites picked just for you.</p>
             <p class="lead fw-medium"><em>To get started, click below:</em></p>
 
-            <!-- TODO: change to catalogue:shop once the Shop page exists -->
             <a href="{% url 'catalogue:shop' %}" class="btn btn-lg fw-bold theme-accent">Browse the Shop</a>
             <p class="lead fw-medium">or</p>
-            <!-- TODO: change to accounts:library once My Library exists -->
-            <a href="{% url 'catalogue:index' %}" class="btn btn-lg fw-bold theme-accent">Open My Library</a>
+            <a href="{% url 'accounts:library' %}" class="btn btn-lg fw-bold theme-accent">Open My Library</a>
+        </div>
+    </section>
+
+    <section class="py-5" aria-labelledby="picks-title">
+        <div class="container">
+            <h2 id="picks-title" class="fw-bold text-center mb-4">{{ picks_title }}</h2>
+            <div class="row g-4 justify-content-center">
+                {% for item in picks %}
+                    {% include "catalogue/item_card.html" %}
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'catalogue:shop' %}" class="btn fw-bold btn-outline-accent">See the whole shop</a>
+            </div>
         </div>
     </section>
 

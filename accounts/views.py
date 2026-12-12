@@ -9,6 +9,8 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
 from .models import Profile, ReadingProgress
 from .forms import ProfileUpdateForm, RegisterForm, UserUpdateForm
+from catalogue.models import ItemView, Rating
+from catalogue.recommender import get_recommendations
 
 def register(request):
     # logged-in users don't need to register again
@@ -131,4 +133,42 @@ def update_progress(request, progress_id):
         "percent": progress.percent_complete(),
         "finished": progress.finished,
         "finish_date": finish_text,
+    })
+
+@login_required
+def dashboard(request):
+    user = request.user
+
+    # the books in progress up to 3
+    currently_reading = ReadingProgress.objects.filter(user=user, finished=False).select_related("item")
+    currently_reading = currently_reading.order_by("-started_on")[:3]
+
+    # the last 5 different books viewed (the same book can be viewed many times)
+    recently_viewed = []
+    seen_ids = set()
+    for view in ItemView.objects.filter(user=user).select_related("item").order_by("-viewed_at")[:50]:
+        if view.item_id not in seen_ids:
+            seen_ids.add(view.item_id)
+            recently_viewed.append(view.item)
+        if len(recently_viewed) == 5:
+            break
+
+    recent_ratings = Rating.objects.filter(user=user).select_related("item").order_by("-rated_at")[:5]
+    recent_orders = user.orders.order_by("-created_at")[:3]
+
+    # quick numbers for the top of the page
+    books_owned = ReadingProgress.objects.filter(user=user).count()
+    books_finished = ReadingProgress.objects.filter(user=user, finished=True).count()
+    ratings_given = Rating.objects.filter(user=user).count()
+
+    return render(request, "accounts/dashboard.html", {
+        "currently_reading": currently_reading,
+        "recently_viewed": recently_viewed,
+        "recent_ratings": recent_ratings,
+        "recent_orders": recent_orders,
+        "recommendations": get_recommendations(user),
+        "books_owned": books_owned,
+        "books_finished": books_finished,
+        "ratings_given": ratings_given,
+        "star_numbers": [1, 2, 3, 4, 5],
     })

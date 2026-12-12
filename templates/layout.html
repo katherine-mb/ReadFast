@@ -94,12 +94,10 @@
                                 {% endif %}
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                {# TODO Day 2/4: uncomment each link as its page is built #}
-                                {# <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My Dashboard</a></li> #}
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}">My Dashboard</a></li>
                                 <li><a class="dropdown-item" href="{% url 'accounts:library' %}">My Library</a></li>
                                 <li><a class="dropdown-item" href="{% url 'orders:history' %}">My Orders</a></li>
-                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
-
                                 {% if is_admin %}
                                     <li><hr class="dropdown-divider"></li>
                                     <li><h2 class="dropdown-header fs-6 fw-bold text-color-accent">Administration</h2></li>

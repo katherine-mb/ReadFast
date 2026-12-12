@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="dashboard-title">
+        <div class="container">
+            <h1 id="dashboard-title" class="fw-bolder mb-1">Welcome back, {{ user.first_name|default:user.username }}!</h1>
+            <p class="lead mb-4">Here's what's happening with your reading.</p>
+
+            <div class="row g-3 mb-5">
+                <div class="col-12 col-sm-4">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent">{{ books_owned }}</p>
+                            <p class="mb-0">Books in your library</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent">{{ books_finished }}</p>
+                            <p class="mb-0">Books finished</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent">{{ ratings_given }}</p>
+                            <p class="mb-0">Ratings given</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3"><i class="bi bi-book-half" aria-hidden="true"></i> Currently reading</h2>
+                            {% for book in currently_reading %}
+                                <div class="mb-3">
+                                    <a href="{% url 'catalogue:item_detail' book.item.id %}" class="text-link fw-bold">{{ book.item.title }}</a>
+                                    <p class="small mb-0">{{ book.pages_read }} of {{ book.item.page_count }} pages ({{ book.percent_complete }}%) · finish by {{ book.estimated_finish_date|date:"j M" }}</p>
+                                </div>
+                            {% empty %}
+                                <p class="mb-0">Nothing in progress. Buy a book to start tracking.</p>
+                            {% endfor %}
+                            <a href="{% url 'accounts:library' %}" class="btn btn-sm btn-outline-accent fw-bold mt-2">Go to My Library</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3"><i class="bi bi-receipt" aria-hidden="true"></i> Recent orders</h2>
+                            {% for order in recent_orders %}
+                                <p class="mb-2">
+                                    <a href="{% url 'orders:order_detail' order.id %}" class="text-link fw-bold">Order #{{ order.id }}</a>
+                                    · {{ order.created_at|date:"j M Y" }} · &euro;{{ order.total }}
+                                </p>
+                            {% empty %}
+                                <p class="mb-0">No orders yet.</p>
+                            {% endfor %}
+                            <a href="{% url 'orders:history' %}" class="btn btn-sm btn-outline-accent fw-bold mt-2">All orders</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3"><i class="bi bi-eye" aria-hidden="true"></i> Recently viewed</h2>
+                            <ul class="list-unstyled mb-0">
+                                {% for viewed in recently_viewed %}
+                                    <li class="mb-1"><a href="{% url 'catalogue:item_detail' viewed.id %}" class="text-link">{{ viewed.title }}</a></li>
+                                {% empty %}
+                                    <li>You haven't looked at any books yet.</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3"><i class="bi bi-star" aria-hidden="true"></i> Your ratings</h2>
+                            <ul class="list-unstyled mb-0">
+                                {% for rating in recent_ratings %}
+                                    <li class="mb-1">
+                                        <a href="{% url 'catalogue:item_detail' rating.item.id %}" class="text-link">{{ rating.item.title }}</a>
+                                        <span class="text-warning ms-1" aria-label="{{ rating.stars }} out of 5 stars">
+                                            {% for number in star_numbers %}
+                                                {% if number <= rating.stars %}
+                                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                                {% else %}
+                                                    <i class="bi bi-star" aria-hidden="true"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </span>
+                                    </li>
+                                {% empty %}
+                                    <li>You haven't rated any books yet.</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section aria-labelledby="recommend-title">
+                <h2 id="recommend-title" class="h4 fw-bold mb-3">Recommended for you</h2>
+                <div class="row g-4">
+                    {% for item in recommendations %}
+                        {% include "catalogue/item_card.html" %}
+                    {% empty %}
+                        <p>Browse and rate some books to get recommendations.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </section>
+{% endblock %}

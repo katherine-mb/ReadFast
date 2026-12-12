@@ -8,10 +8,19 @@ from .roles import can_see_members_only
 from django.db.models import Avg, Count
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
+from .recommender import get_recommendations
 
 
 def index(request):
-    return render(request, "catalogue/index.html")
+    if request.user.is_authenticated:
+        picks_title = "Recommended for you"
+    else:
+        picks_title = "Best-sellers"
+
+    return render(request, "catalogue/index.html", {
+        "picks": get_recommendations(request.user, 6),
+        "picks_title": picks_title,
+    })
 
 
 def about(request):
@@ -50,15 +59,19 @@ def contact(request):
 def shop(request):
     # top level categories only (the ones without a parent)
     categories = Category.objects.filter(parent=None)
-    newest_items = Item.objects.order_by("-created_at")
 
     if can_see_members_only(request.user) == False:
         categories = categories.filter(members_only=False)
-        newest_items = newest_items.filter(category__members_only=False)
+
+    if request.user.is_authenticated:
+        picks_title = "Recommended for you"
+    else:
+        picks_title = "Best-sellers"
 
     return render(request, "catalogue/shop.html", {
         "categories": categories,
-        "newest_items": newest_items[:8],
+        "picks": get_recommendations(request.user, 8),
+        "picks_title": picks_title,
     })
 
 
@@ -73,7 +86,7 @@ def category_detail(request, category_id):
     sub_categories = category.children.all()
 
     if category.parent is None:
-        # a top level category shows the items of all its sub-categories
+        #a top level category shows the items of all its sub-categories
         items = Item.objects.filter(Q(category=category) | Q(category__parent=category))
     else:
         items = category.items.all()
@@ -108,12 +121,14 @@ def item_detail(request, item_id):
         if existing is not None:
             user_rating = existing.stars
 
+    recommendations = get_recommendations(request.user, 4, item)
     return render(request, "catalogue/item_detail.html", {
         "item": item,
         "average_rating": totals["average"],
         "rating_count": totals["count"],
         "user_rating": user_rating,
         "star_numbers": [1, 2, 3, 4, 5],
+        "recommendations": recommendations,
     })
 
 def search(request):

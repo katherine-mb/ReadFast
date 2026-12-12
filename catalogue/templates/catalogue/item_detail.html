@@ -116,7 +116,16 @@
                 </div>
             </div>
 
-            <!-- TODO: "You might also like" recommendations should go here -->
+            {% if recommendations %}
+                <section class="mt-5" aria-labelledby="recommend-title">
+                    <h2 id="recommend-title" class="h4 fw-bold mb-3">You might also like</h2>
+                    <div class="row g-4">
+                        {% for item in recommendations %}
+                            {% include "catalogue/item_card.html" %}
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
         </div>
     </section>
 {% endblock %}

@@ -224,3 +224,13 @@ main {
   --bs-btn-color: #e2dbff;
   --bs-btn-border-color: #8e7ebb;
 }
+
+.library-cover {
+    width: 60px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.progress-accent {
+    background-color: #8e7ebb;
+}

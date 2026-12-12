@@ -4,10 +4,11 @@ from django.contrib.auth.models import Group
 from django.db import transaction
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
-
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.views.decorators.http import require_POST
+from .models import Profile, ReadingProgress
 from .forms import ProfileUpdateForm, RegisterForm, UserUpdateForm
-from .models import Profile
-
 
 def register(request):
     # logged-in users don't need to register again
@@ -76,4 +77,58 @@ def edit_profile(request):
     return render(request, "accounts/edit_profile.html", {
         "user_form": user_form,
         "profile_form": profile_form,
+    })
+
+@login_required
+def library(request):
+    # only the logged in users own books with unfinished first and then newest
+    books = ReadingProgress.objects.filter(user=request.user).select_related("item")
+    books = books.order_by("finished", "-started_on")
+    return render(request, "accounts/library.html", {"books": books})
+
+
+@require_POST
+def update_progress(request, progress_id):
+    if request.user.is_authenticated == False:
+        return JsonResponse({"error": "Please log in."}, status=401)
+
+    # user=request.user means nobody can update someone elses library
+    progress = get_object_or_404(ReadingProgress, id=progress_id, user=request.user)
+
+    pages_read_text = request.POST.get("pages_read", "")
+    pages_per_day_text = request.POST.get("pages_per_day", "")
+
+    if pages_read_text.isdigit() == False or pages_per_day_text.isdigit() == False:
+        return JsonResponse({"error": "Please enter whole numbers only."}, status=400)
+
+    pages_read = int(pages_read_text)
+    pages_per_day = int(pages_per_day_text)
+    page_count = progress.item.page_count
+
+    if pages_read > page_count:
+        return JsonResponse({"error": f"This book only has {page_count} pages."}, status=400)
+    if pages_per_day < 1:
+        return JsonResponse({"error": "Pages per day must be at least 1."}, status=400)
+
+    progress.pages_read = pages_read
+    progress.pages_per_day = pages_per_day
+    # reaching the last page marks the book as finished 
+    # (the recommender also uses this)
+    if pages_read >= page_count:
+        progress.finished = True
+    else:
+        progress.finished = False
+    progress.save()
+
+    finish_date = progress.estimated_finish_date()
+    if finish_date is None:
+        finish_text = ""
+    else:
+        finish_text = finish_date.strftime("%d %B %Y")
+
+    return JsonResponse({
+        "pages_read": progress.pages_read,
+        "percent": progress.percent_complete(),
+        "finished": progress.finished,
+        "finish_date": finish_text,
     })

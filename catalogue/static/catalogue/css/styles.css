@@ -226,11 +226,11 @@ main {
 }
 
 .library-cover {
-    width: 60px;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
+  width: 60px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
 .progress-accent {
-    background-color: #8e7ebb;
+  background-color: #8e7ebb;
 }

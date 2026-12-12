@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+    <section class="py-5" aria-labelledby="analytics-title">
+        <div class="container">
+            <h1 id="analytics-title" class="fw-bolder mb-4">Shop analytics</h1>
+
+            <form class="row g-3 align-items-end mb-5 analytics-filters" data-url="{% url 'analytics:dashboard_data' %}">
+                <div class="col-12 col-md-4">
+                    <label for="filter-start" class="form-label fw-bold">From</label>
+                    <input type="date" id="filter-start" name="start" class="form-control" value="{{ start_date|date:'Y-m-d' }}">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="filter-end" class="form-label fw-bold">To</label>
+                    <input type="date" id="filter-end" name="end" class="form-control" value="{{ end_date|date:'Y-m-d' }}">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="filter-category" class="form-label fw-bold">Category</label>
+                    <select id="filter-category" name="category" class="form-select">
+                        <option value="">All categories</option>
+                        {% for category in top_categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% for child in category.children.all %}
+                                <option value="{{ child.id }}">&nbsp;&nbsp;&mdash; {{ child.name }}</option>
+                            {% endfor %}
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+
+            <div class="row g-3 mb-5">
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent" data-stat="revenue">&ndash;</p>
+                            <p class="mb-0">Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent" data-stat="orders">&ndash;</p>
+                            <p class="mb-0">Orders</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent" data-stat="units">&ndash;</p>
+                            <p class="mb-0">Items sold</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 shadow-accent-2 text-center">
+                        <div class="card-body">
+                            <p class="display-6 fw-bold mb-0 text-color-accent" data-stat="rating">&ndash;</p>
+                            <p class="mb-0">Average rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-12">
+                    <div class="card shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3">Revenue per day</h2>
+                            <canvas class="chart-daily" role="img" aria-label="Line chart of revenue per day"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3">Top 5 best-sellers</h2>
+                            <canvas class="chart-best" role="img" aria-label="Bar chart of the five best-selling products"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3">Revenue by category</h2>
+                            <canvas class="chart-categories" role="img" aria-label="Doughnut chart of revenue by category"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3">Top rated</h2>
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr><th scope="col">Product</th><th scope="col">Average</th><th scope="col">Ratings</th></tr>
+                                </thead>
+                                <tbody data-table="rated"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100 shadow-accent-2">
+                        <div class="card-body">
+                            <h2 class="h4 fw-bold mb-3">Most searched</h2>
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr><th scope="col">Search term</th><th scope="col">Times</th></tr>
+                                </thead>
+                                <tbody data-table="searches"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="{% static 'analytics/js/dashboard.js' %}" defer></script>
+{% endblock %}

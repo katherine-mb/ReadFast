@@ -3,8 +3,11 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from decimal import Decimal, InvalidOperation
 from .forms import ContactForm
-from .models import Category, Item, ItemView, SearchLog
+from .models import Category, Item, ItemView, SearchLog, Rating
 from .roles import can_see_members_only
+from django.db.models import Avg, Count
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 
 
 def index(request):
@@ -95,10 +98,26 @@ def item_detail(request, item_id):
     else:
         ItemView.objects.create(user=None, item=item)
 
-    return render(request, "catalogue/item_detail.html", {"item": item})
+    # the average rating and how many people rated it calculated in the database
+    totals = item.ratings.aggregate(average=Avg("stars"), count=Count("id"))
+
+    # the logged-in users own rating if they have one
+    user_rating = 0
+    if request.user.is_authenticated:
+        existing = Rating.objects.filter(user=request.user, item=item).first()
+        if existing is not None:
+            user_rating = existing.stars
+
+    return render(request, "catalogue/item_detail.html", {
+        "item": item,
+        "average_rating": totals["average"],
+        "rating_count": totals["count"],
+        "user_rating": user_rating,
+        "star_numbers": [1, 2, 3, 4, 5],
+    })
 
 def search(request):
-    # Read every filter from the address, e.g. /search/?q=maas&format=paperback&max_price=15
+    # read every filter from the address
     query = request.GET.get("q", "").strip()
     selected_format = request.GET.get("format", "")
     selected_category = request.GET.get("category", "")
@@ -160,4 +179,36 @@ def search(request):
         "in_stock": in_stock,
         "format_choices": Item.FORMAT_CHOICES,
         "genres": genres,
+    })
+
+@require_POST
+def rate_item(request, item_id):
+    # this view is called by JavaScript so it always answers with JSON instead of a page
+    if request.user.is_authenticated == False:
+        return JsonResponse({"error": "Please log in to rate books."}, status=401)
+
+    item = get_object_or_404(Item, id=item_id)
+
+    if item.category.members_only == True and can_see_members_only(request.user) == False:
+        return JsonResponse({"error": "This book is only available to ReadFast Plus members."}, status=403)
+
+    # check the value really is a whole number from 1 to 5
+    stars_text = request.POST.get("stars", "")
+    if stars_text.isdigit() == False:
+        return JsonResponse({"error": "Invalid rating."}, status=400)
+
+    stars = int(stars_text)
+    if stars < 1 or stars > 5:
+        return JsonResponse({"error": "Ratings must be between 1 and 5 stars."}, status=400)
+
+    # one rating per user per book and update it if it exists otherwise create it
+    Rating.objects.update_or_create(user=request.user, item=item, defaults={"stars": stars})
+
+    # recalculate the average and count in the database
+    totals = item.ratings.aggregate(average=Avg("stars"), count=Count("id"))
+
+    return JsonResponse({
+        "user_rating": stars,
+        "average": round(totals["average"], 1),
+        "count": totals["count"],
     })

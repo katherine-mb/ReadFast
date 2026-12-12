@@ -12,4 +12,5 @@ urlpatterns = [
     path("category/<int:category_id>/", views.category_detail, name="category_detail"),
     path("item/<int:item_id>/", views.item_detail, name="item_detail"),
     path("search/", views.search, name="search"),
+    path("item/<int:item_id>/rate/", views.rate_item, name="rate_item"),
 ]

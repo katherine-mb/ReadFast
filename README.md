@@ -1,7 +1,7 @@
 ReadFast is an online bookshop that combines book trackers and book sellers in one platform. 
 Built with Django for ITC 4214 Internet Programming course.
 
-Live Site: 
+Live Site: katherinemb.pythonanywhere.com
 
 Features:
 - Catalogue: Contains categories and sub-categories such as Fiction, Non-Fiction, Accessories and more.

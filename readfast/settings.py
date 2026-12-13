@@ -166,3 +166,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# extra security only for the live site (DEBUG=False),
+# so runserver keeps working on http://127.0.0.1 during development
+if DEBUG == False:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    # PythonAnywhere handles HTTPS in front of Django and tells it through this header
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+
+# sites allowed to send forms (needed for HTTPS), read from .env
+CSRF_TRUSTED_ORIGINS = []
+trusted_text = os.environ.get("CSRF_TRUSTED_ORIGINS", "")
+for origin in trusted_text.split(","):
+    if origin.strip() != "":
+        CSRF_TRUSTED_ORIGINS.append(origin.strip())
+
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
